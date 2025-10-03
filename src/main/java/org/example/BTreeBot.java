@@ -16,6 +16,14 @@ public class BTreeBot extends Bot {
 
     private ScannedBotEvent lastScannedBot;
 
+
+    private enum tankPhase {
+        DEFENSE,
+        SCAN,
+        ATTACK
+    };
+
+
     public BTreeBot() {
         super(BotInfo.fromFile("BTreeBot.json"));
         random = new Random();
@@ -90,19 +98,36 @@ public class BTreeBot extends Bot {
     @Override
     public void run() {
         reset();
-        setBodyColor(Color.ORANGE);
-        setGunColor(Color.WHITE);
+        this.setTurnRight(360);
+        this.setTurnRate(20);
+        this.setRadarTurnRate(45);
+        this.setAdjustRadarForGunTurn(true);
+        this.setBodyColor(Color.LIME);
         while (isRunning()) {
-            int turnNumber = getTurnNumber();
-            // Hold on to the scanned event for a few turns to adjust the turret
-            if (lastScannedBot != null && lastScannedBot.getTurnNumber() + 2 < turnNumber) {
-                lastScannedBot = null;
-            }
-            move();
-            aim();
-            // Submit moves for current turn, and wait for next turn to start
-            go();
+            this.setTurnRight(360);
+            
         }
+        // reset();
+        // setBodyColor(Color.ORANGE);
+        // setGunColor(Color.WHITE);
+        // while (isRunning()) {
+        //     int turnNumber = getTurnNumber();
+        //     // Hold on to the scanned event for a few turns to adjust the turret
+        //     if (lastScannedBot != null && lastScannedBot.getTurnNumber() + 2 < turnNumber) {
+        //         lastScannedBot = null;
+        //     }
+        //     move();
+        //     aim();
+        //     // Submit moves for current turn, and wait for next turn to start
+        //     go();
+        // }
+    }
+
+
+
+    protected void rotateAndScan() {
+
+
     }
 
     @Override
